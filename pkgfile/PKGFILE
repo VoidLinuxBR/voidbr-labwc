@@ -208,11 +208,9 @@ post_install() {
 	fi
 
 	if [ -z "${VOIDBR_INSTALLER:-}" ]; then
-		# A cópia do skel para o usuário fica no post_install do voidbr-labwc-config,
-		# que é o pacote que traz o skel (assim ela roda também quando só ele é atualizado).
+		# A cópia do skel e o gerenciador de login ficam no voidbr-labwc-config.
 		log "Ativando serviços"
 		/usr/local/bin/vservice add NetworkManager --quiet || true
-		/usr/local/bin/vservice add sddm --quiet || true
 		/usr/local/bin/vservice add power-profiles-daemon --quiet || true
 		/usr/local/bin/vservice add bluetoothd --quiet || true
 	fi
